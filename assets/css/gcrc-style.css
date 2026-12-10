@@ -1,0 +1,316 @@
+/* Gemstone Carat & Ring Size Calculator - Scoped Styles */
+.gcrc-app {
+	--gcrc-accent: #1e40af;
+	--gcrc-accent-soft: color-mix(in srgb, var(--gcrc-accent) 10%, #ffffff);
+	--gcrc-accent-border: color-mix(in srgb, var(--gcrc-accent) 32%, #ffffff);
+	--gcrc-bg: #ffffff;
+	--gcrc-surface: #f8fafc;
+	--gcrc-border: #e2e8f0;
+	--gcrc-text: #0f172a;
+	--gcrc-muted: #475569;
+	--gcrc-radius: 12px;
+	--gcrc-radius-sm: 8px;
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
+	color: var(--gcrc-text);
+	line-height: 1.5;
+	max-width: 760px;
+	margin: 1.5rem auto;
+	width: 100%;
+}
+
+.gcrc-app *,
+.gcrc-app *::before,
+.gcrc-app *::after {
+	box-sizing: border-box;
+}
+
+.gcrc-app .gcrc-card {
+	background: var(--gcrc-bg);
+	border: 1px solid var(--gcrc-border);
+	border-radius: var(--gcrc-radius);
+	box-shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+	overflow: hidden;
+}
+
+.gcrc-app .gcrc-tabs {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	background: var(--gcrc-surface);
+	border-bottom: 1px solid var(--gcrc-border);
+	padding: 6px;
+	gap: 6px;
+}
+
+.gcrc-app .gcrc-tab {
+	appearance: none;
+	border: 1px solid transparent;
+	background: transparent;
+	color: var(--gcrc-muted);
+	font-family: inherit;
+	font-size: 0.95rem;
+	font-weight: 600;
+	padding: 11px 16px;
+	border-radius: var(--gcrc-radius-sm);
+	cursor: pointer;
+	transition: background-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+	text-align: center;
+	line-height: 1.3;
+}
+
+.gcrc-app .gcrc-tab:hover {
+	color: var(--gcrc-text);
+	background: rgba(255, 255, 255, 0.7);
+}
+
+.gcrc-app .gcrc-tab.is-active {
+	background: var(--gcrc-accent);
+	color: #ffffff;
+	box-shadow: 0 2px 8px rgba(15, 23, 42, 0.14);
+}
+
+.gcrc-app .gcrc-tab:focus-visible,
+.gcrc-app .gcrc-control:focus-visible,
+.gcrc-app .gcrc-range:focus-visible {
+	outline: 2px solid var(--gcrc-accent);
+	outline-offset: 2px;
+}
+
+.gcrc-app .gcrc-panels {
+	padding: 24px;
+}
+
+.gcrc-app .gcrc-panel {
+	display: none;
+}
+
+.gcrc-app .gcrc-panel.is-active {
+	display: block;
+}
+
+.gcrc-app .gcrc-grid {
+	display: grid;
+	gap: 16px;
+	margin-bottom: 18px;
+}
+
+.gcrc-app .gcrc-grid-2 {
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.gcrc-app .gcrc-grid-3 {
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.gcrc-app .gcrc-field {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	min-width: 0;
+}
+
+.gcrc-app .gcrc-label {
+	font-size: 0.85rem;
+	font-weight: 600;
+	color: var(--gcrc-text);
+	margin: 0;
+}
+
+.gcrc-app .gcrc-control {
+	width: 100%;
+	height: 42px;
+	padding: 8px 12px;
+	font-family: inherit;
+	font-size: 0.95rem;
+	color: var(--gcrc-text);
+	background: var(--gcrc-bg);
+	border: 1px solid #cbd5e1;
+	border-radius: var(--gcrc-radius-sm);
+	transition: border-color 0.15s ease, box-shadow 0.15s ease;
+	margin: 0;
+}
+
+.gcrc-app .gcrc-control:focus {
+	border-color: var(--gcrc-accent);
+	outline: none;
+	box-shadow: 0 0 0 3px var(--gcrc-accent-soft);
+}
+
+.gcrc-app .gcrc-control.is-synced {
+	background: var(--gcrc-surface);
+	color: var(--gcrc-muted);
+	cursor: not-allowed;
+}
+
+.gcrc-app .gcrc-hint {
+	font-size: 0.76rem;
+	color: var(--gcrc-muted);
+	line-height: 1.3;
+}
+
+.gcrc-app .gcrc-slider-field {
+	background: var(--gcrc-surface);
+	border: 1px solid var(--gcrc-border);
+	border-radius: var(--gcrc-radius-sm);
+	padding: 14px 16px;
+	margin-bottom: 20px;
+}
+
+.gcrc-app .gcrc-slider-header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	margin-bottom: 10px;
+}
+
+.gcrc-app .gcrc-badge {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	padding: 2px 10px;
+	font-size: 0.82rem;
+	font-weight: 700;
+	border-radius: 999px;
+	background: var(--gcrc-accent);
+	color: #ffffff;
+	min-width: 54px;
+}
+
+.gcrc-app .gcrc-range {
+	width: 100%;
+	accent-color: var(--gcrc-accent);
+	cursor: pointer;
+	margin: 0;
+}
+
+.gcrc-app .gcrc-slider-scale {
+	display: flex;
+	justify-content: space-between;
+	font-size: 0.75rem;
+	color: var(--gcrc-muted);
+	margin-top: 4px;
+}
+
+.gcrc-app .gcrc-results {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 14px;
+	margin-bottom: 16px;
+}
+
+.gcrc-app .gcrc-result-card {
+	background: var(--gcrc-surface);
+	border: 1px solid var(--gcrc-border);
+	border-radius: var(--gcrc-radius-sm);
+	padding: 16px 18px;
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+}
+
+.gcrc-app .gcrc-result-card.gcrc-result-primary {
+	background: var(--gcrc-accent-soft);
+	border-color: var(--gcrc-accent-border);
+}
+
+.gcrc-app .gcrc-result-label {
+	font-size: 0.8rem;
+	font-weight: 600;
+	text-transform: uppercase;
+	letter-spacing: 0.04em;
+	color: var(--gcrc-muted);
+}
+
+.gcrc-app .gcrc-result-value {
+	display: flex;
+	align-items: baseline;
+	gap: 6px;
+}
+
+.gcrc-app .gcrc-result-value strong {
+	font-size: 1.9rem;
+	font-weight: 800;
+	line-height: 1.15;
+	color: var(--gcrc-text);
+}
+
+.gcrc-app .gcrc-result-primary .gcrc-result-value strong {
+	color: var(--gcrc-accent);
+}
+
+.gcrc-app .gcrc-unit {
+	font-size: 1rem;
+	font-weight: 600;
+	color: var(--gcrc-muted);
+}
+
+.gcrc-app .gcrc-ring-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+	gap: 12px;
+	margin-bottom: 16px;
+}
+
+.gcrc-app .gcrc-ring-card {
+	background: var(--gcrc-surface);
+	border: 1px solid var(--gcrc-border);
+	border-radius: var(--gcrc-radius-sm);
+	padding: 14px 12px;
+	text-align: center;
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.gcrc-app .gcrc-ring-card.is-highlighted {
+	background: var(--gcrc-accent-soft);
+	border-color: var(--gcrc-accent);
+}
+
+.gcrc-app .gcrc-ring-card-label {
+	font-size: 0.76rem;
+	font-weight: 600;
+	text-transform: uppercase;
+	letter-spacing: 0.03em;
+	color: var(--gcrc-muted);
+}
+
+.gcrc-app .gcrc-ring-card-value {
+	font-size: 1.35rem;
+	font-weight: 700;
+	color: var(--gcrc-text);
+	line-height: 1.2;
+}
+
+.gcrc-app .gcrc-ring-card.is-highlighted .gcrc-ring-card-value {
+	color: var(--gcrc-accent);
+}
+
+.gcrc-app .gcrc-note {
+	margin: 0;
+	font-size: 0.82rem;
+	color: var(--gcrc-muted);
+	line-height: 1.45;
+}
+
+@media (max-width: 640px) {
+	.gcrc-app .gcrc-panels {
+		padding: 16px;
+	}
+
+	.gcrc-app .gcrc-grid-2,
+	.gcrc-app .gcrc-grid-3,
+	.gcrc-app .gcrc-results {
+		grid-template-columns: 1fr;
+	}
+
+	.gcrc-app .gcrc-tab {
+		font-size: 0.88rem;
+		padding: 10px 10px;
+	}
+
+	.gcrc-app .gcrc-ring-grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
